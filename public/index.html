@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CRM Leads - Teste</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px;
+      background: #f4f6f8;
+      color: #222;
+    }
+
+    h1 {
+      margin-bottom: 24px;
+    }
+
+    h2 {
+      margin-top: 0;
+      font-size: 20px;
+    }
+
+    .container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+    }
+
+    .full {
+      grid-column: 1 / -1;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    input, select, button {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #d0d7de;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    button {
+      background: #1f6feb;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      background: #1558b0;
+    }
+
+    .secondary {
+      background: #2da44e;
+    }
+
+    .secondary:hover {
+      background: #22863a;
+    }
+
+    .result, .log {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 8px;
+      background: #f6f8fa;
+      border: 1px solid #d8dee4;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-size: 13px;
+    }
+
+    .lead-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .lead-item {
+      border: 1px solid #d8dee4;
+      border-radius: 10px;
+      padding: 14px;
+      background: #fff;
+    }
+
+    .lead-item p {
+      margin: 6px 0;
+      font-size: 14px;
+    }
+
+    .lead-item strong {
+      color: #111;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .small-button {
+      margin-top: 10px;
+    }
+
+    @media (max-width: 900px) {
+      .container {
+        grid-template-columns: 1fr;
+      }
+
+      .row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>Painel de Teste - API de Leads</h1>
+
+  <div class="container">
+    <div class="card">
+      <h2>Cadastrar Lead</h2>
+
+      <div class="form-group">
+        <label for="customerName">Nome do cliente</label>
+        <input id="customerName" type="text" placeholder="Ex: Davi Mendoza" />
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Telefone</label>
+        <input id="phone" type="text" placeholder="Ex: 11999999999" />
+      </div>
+
+      <div class="form-group">
+        <label for="origin">Origem</label>
+        <select id="origin">
+          <option value="visita presencial">visita presencial</option>
+          <option value="telefone">telefone</option>
+          <option value="WhatsApp">WhatsApp</option>
+          <option value="Instagram">Instagram</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="vehicleInterest">Veículo de interesse</label>
+        <input id="vehicleInterest" type="text" placeholder="Ex: Honda Civic 2020" />
+      </div>
+
+      <button onclick="createLead()">Cadastrar lead</button>
+
+      <div class="result" id="createResult">Aguardando ação...</div>
+    </div>
+
+    <div class="card">
+      <h2>Buscar Lead por ID</h2>
+
+      <div class="form-group">
+        <label for="searchId">ID da lead</label>
+        <input id="searchId" type="text" placeholder="Cole aqui o ID da lead" />
+      </div>
+
+      <button class="secondary" onclick="getLeadById()">Buscar lead</button>
+
+      <div class="result" id="searchResult">Aguardando ação...</div>
+    </div>
+
+    <div class="card">
+      <h2>Evoluir Negociação</h2>
+
+      <div class="form-group">
+        <label for="updateId">ID da lead</label>
+        <input id="updateId" type="text" placeholder="ID da lead" />
+      </div>
+
+      <div class="row">
+        <div class="form-group">
+          <label for="updateStage">Novo estágio</label>
+          <select id="updateStage">
+            <option value="">-- não alterar estágio --</option>
+            <option value="Contato inicial">Contato inicial</option>
+            <option value="Enviou proposta">Enviou proposta</option>
+            <option value="Aguardando resposta do cliente">Aguardando resposta do cliente</option>
+            <option value="Aguardando pagamento">Aguardando pagamento</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="updateStatus">Novo status</label>
+          <select id="updateStatus">
+            <option value="">-- não alterar status --</option>
+            <option value="Aberto">Aberto</option>
+            <option value="Em negociação">Em negociação</option>
+            <option value="Finalizado com venda">Finalizado com venda</option>
+            <option value="Finalizado sem venda">Finalizado sem venda</option>
+          </select>
+        </div>
+      </div>
+
+      <button onclick="updateLead()">Atualizar lead</button>
+
+      <div class="result" id="updateResult">Aguardando ação...</div>
+    </div>
+
+    <div class="card">
+      <h2>Controles</h2>
+
+      <button class="secondary" onclick="loadLeads()">Listar todas as leads</button>
+      <button class="small-button" onclick="fillLastLeadId()">Usar último ID listado</button>
+
+      <div class="log" id="generalLog">Sem logs ainda.</div>
+    </div>
+
+    <div class="card full">
+      <h2>Lista de Leads</h2>
+      <div id="leadList" class="lead-list"></div>
+    </div>
+  </div>
+
+  <script>
+    const API_URL = "/api";
+    let lastLeadId = "";
+
+    function showJson(elementId, data) {
+      document.getElementById(elementId).textContent = JSON.stringify(data, null, 2);
+    }
+
+    function showLog(message) {
+      document.getElementById("generalLog").textContent = message;
+    }
+
+    function buildLeadCard(lead) {
+      return `
+        <div class="lead-item">
+          <p><strong>ID:</strong> ${lead.id}</p>
+          <p><strong>Cliente:</strong> ${lead.customerName}</p>
+          <p><strong>Telefone:</strong> ${lead.phone}</p>
+          <p><strong>Origem:</strong> ${lead.origin}</p>
+          <p><strong>Veículo:</strong> ${lead.vehicleInterest}</p>
+          <p><strong>Estágio:</strong> ${lead.stage}</p>
+          <p><strong>Status:</strong> ${lead.status}</p>
+          <button onclick="copyLeadId('${lead.id}')">Copiar ID</button>
+        </div>
+      `;
+    }
+
+    function copyLeadId(id) {
+      navigator.clipboard.writeText(id);
+      lastLeadId = id;
+      showLog("ID copiado: " + id);
+    }
+
+    function fillLastLeadId() {
+      if (!lastLeadId) {
+        showLog("Nenhum ID foi salvo ainda.");
+        return;
+      }
+
+      document.getElementById("searchId").value = lastLeadId;
+      document.getElementById("updateId").value = lastLeadId;
+      showLog("Último ID preenchido nos campos.");
+    }
+
+    async function createLead() {
+      const payload = {
+        customerName: document.getElementById("customerName").value,
+        phone: document.getElementById("phone").value,
+        origin: document.getElementById("origin").value,
+        vehicleInterest: document.getElementById("vehicleInterest").value
+      };
+
+      try {
+        const response = await fetch(`${API_URL}/leads`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(payload)
+        });
+
+        const data = await response.json();
+        showJson("createResult", data);
+
+        if (!response.ok) {
+          showLog("Erro ao cadastrar lead.");
+          return;
+        }
+
+        lastLeadId = data.id;
+        showLog("Lead cadastrada com sucesso.");
+        await loadLeads();
+      } catch (error) {
+        showJson("createResult", {
+          error: "Erro ao conectar com a API",
+          details: String(error)
+        });
+        showLog("Falha de conexão com a API.");
+      }
+    }
+
+    async function loadLeads() {
+      try {
+        const response = await fetch(`${API_URL}/leads`);
+        const data = await response.json();
+
+        if (!response.ok) {
+          showLog("Erro ao listar leads.");
+          document.getElementById("leadList").innerHTML = "<p>Erro ao carregar leads.</p>";
+          return;
+        }
+
+        if (!Array.isArray(data) || data.length === 0) {
+          document.getElementById("leadList").innerHTML = "<p>Nenhuma lead cadastrada ainda.</p>";
+          showLog("Nenhuma lead cadastrada.");
+          return;
+        }
+
+        document.getElementById("leadList").innerHTML = data.map(buildLeadCard).join("");
+        lastLeadId = data[data.length - 1].id;
+        showLog(`Foram carregadas ${data.length} lead(s).`);
+      } catch (error) {
+        document.getElementById("leadList").innerHTML = "<p>Erro ao conectar com a API.</p>";
+        showLog("Falha de conexão ao listar leads.");
+      }
+    }
+
+    async function getLeadById() {
+      const id = document.getElementById("searchId").value.trim();
+
+      if (!id) {
+        showJson("searchResult", { error: "Informe um ID." });
+        return;
+      }
+
+      try {
+        const response = await fetch(`${API_URL}/leads/${id}`);
+        const data = await response.json();
+        showJson("searchResult", data);
+
+        if (!response.ok) {
+          showLog("Lead não encontrada ou erro na busca.");
+          return;
+        }
+
+        lastLeadId = data.id;
+        showLog("Lead encontrada com sucesso.");
+      } catch (error) {
+        showJson("searchResult", {
+          error: "Erro ao conectar com a API",
+          details: String(error)
+        });
+        showLog("Falha de conexão ao buscar lead.");
+      }
+    }
+
+    async function updateLead() {
+      const id = document.getElementById("updateId").value.trim();
+      const stage = document.getElementById("updateStage").value;
+      const status = document.getElementById("updateStatus").value;
+
+      if (!id) {
+        showJson("updateResult", { error: "Informe o ID da lead." });
+        return;
+      }
+
+      const payload = {};
+
+      if (stage) {
+        payload.stage = stage;
+      }
+
+      if (status) {
+        payload.status = status;
+      }
+
+      if (!payload.stage && !payload.status) {
+        showJson("updateResult", { error: "Informe ao menos um novo estágio ou status." });
+        return;
+      }
+
+      try {
+        const response = await fetch(`${API_URL}/leads/${id}/evoluir`, {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(payload)
+        });
+
+        const data = await response.json();
+        showJson("updateResult", data);
+
+        if (!response.ok) {
+          showLog("Erro ao atualizar lead.");
+          return;
+        }
+
+        lastLeadId = data.id;
+        showLog("Lead atualizada com sucesso.");
+        await loadLeads();
+      } catch (error) {
+        showJson("updateResult", {
+          error: "Erro ao conectar com a API",
+          details: String(error)
+        });
+        showLog("Falha de conexão ao atualizar lead.");
+      }
+    }
+
+    loadLeads();
+  </script>
+</body>
+</html>
